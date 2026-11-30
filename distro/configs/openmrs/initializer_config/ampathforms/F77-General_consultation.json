@@ -511,7 +511,7 @@
               "type": "obs",
               "required": false,
               "questionOptions": {
-                "rendering": "radio",
+                "rendering": "multiCheckbox",
                 "concept": "1cf781bb-3439-48ff-9c27-236fbbc3dbdc",
                 "answers": [
                   {
@@ -576,6 +576,7 @@
                   }
                 ]
               },
+              "inlineMultiCheckbox": true,
               "hide": {
                 "hideWhenExpression": "currentlyUsingContraception !== '681cf0bc-5213-492a-8470-0a0b3cc324dd'"
               }
@@ -590,7 +591,7 @@
                 "concept": "790b41ce-e1e7-11e8-b02f-0242ac130002"
               },
               "hide": {
-                "hideWhenExpression": "currentContraceptiveMethod !== '790b41ce-e1e7-11e8-b02f-0242ac130002'"
+                "hideWhenExpression": "!includes(currentContraceptiveMethod, '790b41ce-e1e7-11e8-b02f-0242ac130002')"
               }
             },
             {
