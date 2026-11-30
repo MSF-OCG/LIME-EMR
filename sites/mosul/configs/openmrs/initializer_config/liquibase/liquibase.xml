@@ -1328,4 +1328,56 @@
         </sql>
     </changeSet>
 
+    <!--
+        The vaccine concept MSF:4088 and the drug concept MSF:4805 are both named "Hepatitis B vaccine" in OCL.
+        The OCL import demotes the 4088 name to an index term because 4805 already owns it, so the immunization
+        list shows "Hepatitis B vax no.1" instead. Rename 4805, then restore the 4088 name.
+        4805 stays active: drugs and the F22 form reference it by UUID.
+        onFail is CONTINUE, not MARK_RAN: on a new database this runs before the OCL import, so it must be tried
+        again on the next start.
+    -->
+    <changeSet id="restore-en-name-hepatitis-b-vaccine-20261130" author="pirupius">
+        <preConditions onFail="CONTINUE">
+            <sqlCheck expectedResult="1">
+                SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+                FROM concept_name cn
+                JOIN concept c ON c.concept_id = cn.concept_id
+                WHERE c.uuid = '64880dfc-4563-4fee-9c13-6825e347d82c'
+                  AND cn.locale = 'en' AND cn.name = 'Hepatitis B vaccine'
+                  AND cn.voided = 0 AND cn.concept_name_type = 'INDEX_TERM'
+                  AND NOT EXISTS (
+                      SELECT 1 FROM concept_name o
+                      WHERE o.concept_id = cn.concept_id AND o.voided = 0
+                        AND o.locale LIKE 'en%' AND o.concept_name_type = 'FULLY_SPECIFIED'
+                  )
+                  AND NOT EXISTS (
+                      SELECT 1 FROM concept_name o
+                      JOIN concept oc ON oc.concept_id = o.concept_id
+                      WHERE oc.retired = 0 AND o.voided = 0
+                        AND oc.uuid NOT IN ('64880dfc-4563-4fee-9c13-6825e347d82c', '7d9eca79-3f5a-410d-87e7-94981fb90376')
+                        AND o.locale LIKE 'en%' AND LOWER(o.name) = 'hepatitis b vaccine'
+                        AND (o.concept_name_type = 'FULLY_SPECIFIED' OR o.locale_preferred = 1)
+                  );
+            </sqlCheck>
+        </preConditions>
+        <comment>
+            Show "Hepatitis B vaccine" as the English name of the Hepatitis B vaccine concept in the immunization list
+        </comment>
+        <sql>
+            UPDATE concept_name
+            SET name = 'Hepatitis B vaccine (drug)'
+            WHERE concept_id = (SELECT concept_id FROM concept WHERE uuid = '7d9eca79-3f5a-410d-87e7-94981fb90376')
+              AND locale = 'en' AND name = 'Hepatitis B vaccine' AND voided = 0;
+            UPDATE concept_name
+            SET locale_preferred = 0
+            WHERE concept_id = (SELECT concept_id FROM concept WHERE uuid = '64880dfc-4563-4fee-9c13-6825e347d82c')
+              AND locale LIKE 'en%' AND voided = 0;
+            UPDATE concept_name
+            SET concept_name_type = 'FULLY_SPECIFIED', locale_preferred = 1
+            WHERE concept_id = (SELECT concept_id FROM concept WHERE uuid = '64880dfc-4563-4fee-9c13-6825e347d82c')
+              AND locale = 'en' AND name = 'Hepatitis B vaccine'
+              AND voided = 0 AND concept_name_type = 'INDEX_TERM';
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>
