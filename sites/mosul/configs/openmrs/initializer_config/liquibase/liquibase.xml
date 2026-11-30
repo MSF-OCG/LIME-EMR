@@ -1329,14 +1329,44 @@
     </changeSet>
 
     <!--
-        The vaccine concept MSF:4088 and the drug concept MSF:4805 are both named "Hepatitis B vaccine" in OCL.
-        The OCL import demotes the 4088 name to an index term because 4805 already owns it, so the immunization
-        list shows "Hepatitis B vax no.1" instead. Rename 4805, then restore the 4088 name.
-        4805 stays active: drugs and the F22 form reference it by UUID.
+        MSF:4805 duplicates MSF:4088: both are Drug concepts named "Hepatitis B vaccine" in OCL. The OCL import
+        demotes the 4088 name to an index term because 4805 already owns it, so the immunization list shows
+        "Hepatitis B vax no.1" instead. Retire 4805, then restore the 4088 name.
+        4805 is only retired once no active drug uses it, that is after distro_drugs.csv has moved to 4088.
         onFail is CONTINUE, not MARK_RAN: on a new database this runs before the OCL import, so it must be tried
         again on the next start.
     -->
-    <changeSet id="restore-en-name-hepatitis-b-vaccine-20261130" author="pirupius">
+    <changeSet id="retire-duplicate-hepatitis-b-vaccine-4805-20261130" author="pirupius">
+        <preConditions onFail="CONTINUE">
+            <sqlCheck expectedResult="1">
+                SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+                FROM concept c
+                WHERE c.uuid = '7d9eca79-3f5a-410d-87e7-94981fb90376' AND c.retired = 0
+                  AND EXISTS (
+                      SELECT 1 FROM concept k
+                      WHERE k.uuid = '64880dfc-4563-4fee-9c13-6825e347d82c' AND k.retired = 0
+                  )
+                  AND NOT EXISTS (
+                      SELECT 1 FROM drug d WHERE d.concept_id = c.concept_id AND d.retired = 0
+                  );
+            </sqlCheck>
+        </preConditions>
+        <comment>
+            Retire the duplicate Hepatitis B vaccine concept MSF:4805 and suffix its English name with RETIRED
+        </comment>
+        <sql>
+            UPDATE concept_name
+            SET name = 'Hepatitis B vaccine RETIRED'
+            WHERE concept_id = (SELECT concept_id FROM concept WHERE uuid = '7d9eca79-3f5a-410d-87e7-94981fb90376')
+              AND locale = 'en' AND voided = 0
+              AND name IN ('Hepatitis B vaccine', 'Hepatitis B vaccine (drug)');
+            UPDATE concept
+            SET retired = 1, retired_by = 1, date_retired = NOW(), retire_reason = 'Duplicate of MSF:4088 Hepatitis B vaccine'
+            WHERE uuid = '7d9eca79-3f5a-410d-87e7-94981fb90376' AND retired = 0;
+        </sql>
+    </changeSet>
+
+    <changeSet id="restore-en-name-hepatitis-b-vaccine-4088-20261130" author="pirupius">
         <preConditions onFail="CONTINUE">
             <sqlCheck expectedResult="1">
                 SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
@@ -1354,7 +1384,7 @@
                       SELECT 1 FROM concept_name o
                       JOIN concept oc ON oc.concept_id = o.concept_id
                       WHERE oc.retired = 0 AND o.voided = 0
-                        AND oc.uuid NOT IN ('64880dfc-4563-4fee-9c13-6825e347d82c', '7d9eca79-3f5a-410d-87e7-94981fb90376')
+                        AND o.concept_id &lt;&gt; cn.concept_id
                         AND o.locale LIKE 'en%' AND LOWER(o.name) = 'hepatitis b vaccine'
                         AND (o.concept_name_type = 'FULLY_SPECIFIED' OR o.locale_preferred = 1)
                   );
@@ -1364,10 +1394,6 @@
             Show "Hepatitis B vaccine" as the English name of the Hepatitis B vaccine concept in the immunization list
         </comment>
         <sql>
-            UPDATE concept_name
-            SET name = 'Hepatitis B vaccine (drug)'
-            WHERE concept_id = (SELECT concept_id FROM concept WHERE uuid = '7d9eca79-3f5a-410d-87e7-94981fb90376')
-              AND locale = 'en' AND name = 'Hepatitis B vaccine' AND voided = 0;
             UPDATE concept_name
             SET locale_preferred = 0
             WHERE concept_id = (SELECT concept_id FROM concept WHERE uuid = '64880dfc-4563-4fee-9c13-6825e347d82c')
