@@ -212,10 +212,28 @@
                   {
                     "label": "Female",
                     "concept": "2ded9cfb-c089-4e1c-b032-7aa4a17882f7"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "790b41ce-e1e7-11e8-b02f-0242ac130002"
                   }
                 ]
               },
               "default": "Sex from Registration form"
+            },
+            {
+              "id": "otherSexOrGender",
+              "label": "Other sex/gender",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "1420ccb3-bf4c-4774-935a-4da626c55147",
+                "maxLength": 50
+              },
+              "hide": {
+                "hideWhenExpression": "sex !== '790b41ce-e1e7-11e8-b02f-0242ac130002'"
+              }
             }
           ]
         }
