@@ -505,13 +505,16 @@
 								  broke the core 11 modules (location picker, patient-chart left nav).
 
 								  The CLI is installed instead from distro/frontend/openmrs-cli with
-								  `npm ci`: its lockfile pins the app shell's tree, and its overrides pin
-								  the shared singletons, so a regenerated lockfile keeps them. Both of
-								  Ozone's commands are pointed at that install. The checks fail the build
-								  if the rewrite stops matching, or if coreVersion moves without the CLI
-								  pin (bump "openmrs" in package.json and regenerate the lockfile with
-								  npm install and legacy peer deps). The built shell is checked by
-								  scripts/check-frontend-shared-versions.groovy.
+								  `npm ci`, so its lockfile pins the CLI's own tree. Both of Ozone's
+								  commands are pointed at that install. From openmrs 11.0.1-pre.6326
+								  the CLI copies the app shell prebuilt in @openmrs/esm-app-shell, so the
+								  shared singletons come with the openmrs pin and npm overrides no longer
+								  reach them; "appShellShares" in package.json records the versions that
+								  shell shares. The checks fail the build if the rewrite stops matching,
+								  or if coreVersion moves without the CLI pin (bump "openmrs" in
+								  package.json, regenerate the lockfile with npm install and legacy peer
+								  deps, check the frontend on UAT and update "appShellShares"). The built
+								  shell is checked by scripts/check-frontend-shared-versions.groovy.
 								-->
 								<loadfile property="frontend.core.version" srcFile="${project.basedir}/configs/openmrs/frontend_assembly/spa-assemble-config.json">
 									<filterchain>
