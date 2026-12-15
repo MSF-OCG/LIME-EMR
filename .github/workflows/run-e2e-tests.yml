@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 📥 Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 🔧 Set domain based on environment
         id: set-domain
@@ -73,7 +73,7 @@ jobs:
           EOF
 
       - name: 🛠️ Setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: ${{ inputs.node_version }}
           cache: 'yarn'
@@ -98,7 +98,7 @@ jobs:
         run: ${{ inputs.test_command }}
 
       - name: 📤 Upload report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         if: '!cancelled()'
         with:
           name: playwright-report-${{ inputs.environment }}
