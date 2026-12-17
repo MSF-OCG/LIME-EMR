@@ -1833,6 +1833,19 @@
               "questionInfo": "If any"
             },
             {
+              "id": "changeInDiagnosis_ifOtherSpecify",
+              "label": "If other, specify",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "790b41ce-e1e7-11e8-b02f-0242ac130002"
+              },
+              "hide": {
+                "hideWhenExpression": "changeInDiagnosis !== '790b41ce-e1e7-11e8-b02f-0242ac130002'"
+              }
+            },
+            {
               "id": "updateConditionsIfTheresAChange",
               "label": "Update conditions if there's a change",
               "required": false,
