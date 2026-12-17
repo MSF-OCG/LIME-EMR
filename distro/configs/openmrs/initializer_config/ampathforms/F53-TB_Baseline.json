@@ -485,6 +485,32 @@
               }
             },
             {
+              "id": "height",
+              "label": "Height (in cm)",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "3fbf0612-8343-4fcd-bc20-7e9d3cb85d6f",
+                "min": 0,
+                "disallowDecimals": true,
+                "step": 1
+              }
+            },
+            {
+              "id": "weight",
+              "label": "Weight (kg)",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "e355de0a-6a46-4bce-ae59-6e66faaa25ee",
+                "min": 0,
+                "disallowDecimals": false,
+                "step": 0.1
+              }
+            },
+            {
               "id": "weightOrHeight",
               "label": "Weight / height",
               "type": "obs",
@@ -510,6 +536,19 @@
                     "concept": "66ee2fdd-b54c-4456-80f0-6987f572a6b8"
                   }
                 ]
+              }
+            },
+            {
+              "id": "muac",
+              "label": "MUAC (in mm)",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "54c4de90-df88-4c4a-b3f6-e00ec1a02f85",
+                "min": 0,
+                "disallowDecimals": true,
+                "step": 1
               }
             },
             {
@@ -928,6 +967,23 @@
               "value": "Check in 'Results' for Smear test, Culture, GenXpert, HIV tests and others"
             },
             {
+              "id": "smearTestDate",
+              "label": "Smear test date",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5e06ab70-44e3-46de-9fb6-37f796e55e43"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "smearTestDate > new Date()",
+                  "message": "Smear test date cannot be in the future"
+                }
+              ]
+            },
+            {
               "id": "smearTestResult",
               "label": "Smear test result",
               "type": "obs",
@@ -950,6 +1006,23 @@
                   }
                 ]
               }
+            },
+            {
+              "id": "cultureDate",
+              "label": "Culture date",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5e06ab70-44e3-46de-9fb6-37f796e55e43"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "cultureDate > new Date()",
+                  "message": "Culture date cannot be in the future"
+                }
+              ]
             },
             {
               "id": "cultureResult",
@@ -976,6 +1049,23 @@
               }
             },
             {
+              "id": "genxpertMtbResultDate",
+              "label": "GenXpert MTB result date",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5e06ab70-44e3-46de-9fb6-37f796e55e43"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "genxpertMtbResultDate > new Date()",
+                  "message": "GenXpert MTB result date cannot be in the future"
+                }
+              ]
+            },
+            {
               "id": "genxpertMtbResult",
               "label": "GenXpert MTB result (molecular test)",
               "type": "obs",
@@ -998,6 +1088,23 @@
                   }
                 ]
               }
+            },
+            {
+              "id": "genxpertRifampicinDate",
+              "label": "GenXpert rifampicin date",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5e06ab70-44e3-46de-9fb6-37f796e55e43"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "genxpertRifampicinDate > new Date()",
+                  "message": "GenXpert rifampicin date cannot be in the future"
+                }
+              ]
             },
             {
               "id": "genxpertRifampicinResult",
@@ -1028,6 +1135,23 @@
               }
             },
             {
+              "id": "hivTestDate",
+              "label": "HIV test date",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5e06ab70-44e3-46de-9fb6-37f796e55e43"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "hivTestDate > new Date()",
+                  "message": "HIV test date cannot be in the future"
+                }
+              ]
+            },
+            {
               "id": "hivTestResult",
               "label": "HIV test result",
               "type": "obs",
@@ -1050,6 +1174,23 @@
                   }
                 ]
               }
+            },
+            {
+              "id": "xRayDate",
+              "label": "X-Ray date",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5e06ab70-44e3-46de-9fb6-37f796e55e43"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "xRayDate > new Date()",
+                  "message": "X-Ray date cannot be in the future"
+                }
+              ]
             }
           ]
         },
