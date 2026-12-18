@@ -83,6 +83,13 @@ Collections group the concepts needed for a given implementation:
    distro/configs/openmrs/initializer_config/ocl/    # for distro-level concepts
    sites/<site>/configs/openmrs/initializer_config/ocl/    # for site-specific concepts
    ```
+   Keep the `00_` prefix on the shared `lime-emr` export, e.g.
+   `00_MSFOCG_lime-emr_v1.11_autoexpand.zip`, and replace the previous version
+   of the same collection rather than adding a second file. The Initializer
+   loads OCL ZIPs in file name order, and the OCL module can only import a
+   mapping once the concepts it uses are already loaded. `lime-emr` must load
+   first because other collections (such as `iraq-mosul`) use its concepts
+   instead of including their own copies.
 2. Commit the ZIP file to the repository
 3. Build and restart OpenMRS — the Initializer loads the concepts automatically:
    ```bash
